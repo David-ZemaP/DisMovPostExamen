@@ -30,7 +30,7 @@ import com.calyrsoft.ucbp1.features.movie.domain.model.MovieModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-fun PopularMoviesView( movies: List<MovieModel>, viewModel: PopularMoviesViewModel = koinViewModel()) {
+fun PopularMoviesView(movies: List<MovieModel>, viewModel: PopularMoviesViewModel = koinViewModel()) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -74,9 +74,13 @@ fun CardMovie(movie: MovieModel, viewModel: PopularMoviesViewModel) {
                     .fillMaxWidth(),
                 maxLines = 2
             )
-            StarRating(rating = movie.rating, onRatingChanged = {
-                viewModel.rateMovie(movie.id, it)
-            })
+
+            StarRating(
+                rating = movie.rating,
+                onRatingChanged = {
+                    viewModel.rateMovie(movie.id, it)
+                }
+            )
         }
     }
 }
@@ -87,16 +91,28 @@ fun StarRating(
     onRatingChanged: (Int) -> Unit
 ) {
     Row(
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalAlignment = Alignment.CenterVertically
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
     ) {
         for (i in 1..5) {
-            IconButton(onClick = { onRatingChanged(i) }) {
+            IconButton(
+                onClick = {
+                    if (i == rating) {
+                        onRatingChanged(0)
+                    } else {
+                        onRatingChanged(i)
+                    }
+                },
+                modifier = Modifier.size(28.dp)
+            ) {
                 Icon(
                     imageVector = if (i <= rating) Icons.Filled.Star else Icons.Outlined.Star,
                     contentDescription = "$i estrellas",
-                    tint = if (i <= rating) Color(0xFFFFC107) else Color.Gray, // amarillo y gris
-                    modifier = Modifier.size(32.dp)
+                    tint = if (i <= rating) Color(0xFFFFC107) else Color.Gray,
+                    modifier = Modifier.size(20.dp)
                 )
             }
         }

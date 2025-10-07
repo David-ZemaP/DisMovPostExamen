@@ -14,8 +14,8 @@ import com.calyrsoft.ucbp1.features.movie.presentation.PopularMoviesScreen
 import com.calyrsoft.ucbp1.features.profile.application.ProfileScreen
 
 @Composable
-fun AppNavigation(navigationViewModel: NavigationViewModel) {
-    val navController: NavHostController = rememberNavController()
+fun AppNavigation(navigationViewModel: NavigationViewModel, modifier: Modifier, navController: NavHostController) {
+
 
     // Manejar navegación desde el ViewModel
     LaunchedEffect(Unit) {
@@ -44,13 +44,16 @@ fun AppNavigation(navigationViewModel: NavigationViewModel) {
         }
     }
 
+
     NavHost(
         navController = navController,
-        startDestination = Screen.PopularMovies.route
+        startDestination = Screen.PopularMovies.route,
+        modifier = modifier
     ) {
         composable(Screen.Github.route) {
             GithubScreen(modifier = Modifier)
         }
+
         composable(Screen.Home.route) {
 
         }
@@ -64,8 +67,9 @@ fun AppNavigation(navigationViewModel: NavigationViewModel) {
             DollarScreen()
         }
 
-        composable(Screen.PopularMovies.route) { PopularMoviesScreen() }
-    }
+
+        composable(Screen.PopularMovies.route) { PopularMoviesScreen()}
+        }
 
 
 }
