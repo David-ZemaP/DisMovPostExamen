@@ -8,6 +8,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.foundation.Image
+<<<<<<< HEAD
+=======
+import androidx.compose.foundation.background
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -16,7 +20,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Menu
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DrawerState
+<<<<<<< HEAD
 import androidx.compose.material3.DrawerValue
+=======
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -39,16 +46,27 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
+<<<<<<< HEAD
+=======
+import androidx.navigation.compose.NavHost
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.calyrsoft.ucbp1.navigation.AppNavigation
 import com.calyrsoft.ucbp1.navigation.NavigationDrawer
 import com.calyrsoft.ucbp1.navigation.NavigationViewModel
+<<<<<<< HEAD
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.launch
 
 
+=======
+import com.calyrsoft.ucbp1.navigation.Screen
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.launch
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
 
 class MainActivity : ComponentActivity() {
     private val navigationViewModel: NavigationViewModel by viewModels()
@@ -74,9 +92,14 @@ class MainActivity : ComponentActivity() {
                     }
             }
 
+<<<<<<< HEAD
             //  AppNavigation(navigationViewModel)
             MainApp(navigationViewModel)
 
+=======
+            //AppNavigation(navigationViewModel)
+            MainApp(navigationViewModel)
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
         }
     }
 
@@ -89,6 +112,10 @@ class MainActivity : ComponentActivity() {
 
         navigationViewModel.handleDeepLink(intent)
     }
+<<<<<<< HEAD
+=======
+
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun NavigationDrawerHost(
@@ -119,11 +146,16 @@ class MainActivity : ComponentActivity() {
                 )
             }
         ) {
+<<<<<<< HEAD
                 innnerPadding -> AppNavigation(
+=======
+            innnerPadding -> AppNavigation(
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
             navController = navController,
             navigationViewModel = navigationViewModel,
             modifier = Modifier.padding(innnerPadding))
 
+<<<<<<< HEAD
 
         }
 
@@ -135,6 +167,12 @@ class MainActivity : ComponentActivity() {
 
 
 
+=======
+        }
+
+    }
+
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
     @OptIn(ExperimentalMaterial3Api::class)
     @Composable
     fun MainApp( navigationViewModel: NavigationViewModel) {
@@ -142,6 +180,12 @@ class MainActivity : ComponentActivity() {
         val navBackStackEntry by
         navController.currentBackStackEntryAsState()
         val currentDestination = navBackStackEntry?.destination
+<<<<<<< HEAD
+=======
+        val notShowTopBar =
+            (currentDestination?.route?.startsWith(Screen.MovieDetail.route) == true) ||
+            (currentDestination?.route?.startsWith(Screen.Atulado.route) == true)
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
         val navigationDrawerItems = listOf(
             NavigationDrawer.Profile,
             NavigationDrawer.Dollar,
@@ -149,11 +193,26 @@ class MainActivity : ComponentActivity() {
             NavigationDrawer.Github
         )
         val drawerState =
+<<<<<<< HEAD
             rememberDrawerState(initialValue =
                 androidx.compose.material3.DrawerValue.Closed)
         val coroutineScope = rememberCoroutineScope()
 
 
+=======
+            rememberDrawerState(
+                initialValue =
+                    androidx.compose.material3.DrawerValue.Closed
+            )
+        val coroutineScope = rememberCoroutineScope()
+        if (notShowTopBar) {
+            AppNavigation(
+                navController = navController,
+                navigationViewModel = navigationViewModel,
+                modifier = Modifier
+            )
+        } else {
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
         ModalNavigationDrawer(
             drawerState = drawerState,
             drawerContent = {
@@ -164,6 +223,7 @@ class MainActivity : ComponentActivity() {
                         modifier = Modifier.width(256.dp),
                         contentAlignment = Alignment.Center
                     ) {
+<<<<<<< HEAD
                         Image(
                             modifier = Modifier.width(120.dp),
                             painter = painterResource(id =
@@ -173,6 +233,22 @@ class MainActivity : ComponentActivity() {
                         Image(
                             painter = painterResource(id =
                                 R.drawable.ic_launcher_foreground),
+=======
+
+                        Image(
+                            modifier = Modifier.width(120.dp),
+                            painter = painterResource(
+                                id =
+                                    R.drawable.ic_launcher_background
+                            ),
+                            contentDescription = "Logo",
+                        )
+                        Image(
+                            painter = painterResource(
+                                id =
+                                    R.drawable.ic_launcher_foreground
+                            ),
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
                             contentDescription = "Logo",
                             modifier = Modifier.padding(16.dp)
                         )
@@ -182,8 +258,12 @@ class MainActivity : ComponentActivity() {
                         NavigationDrawerItem(
                             icon = {
                                 Icon(
+<<<<<<< HEAD
                                     imageVector = if (isSelected) item.
                                     selectedIcon else item.unselectedIcon,
+=======
+                                    imageVector = if (isSelected) item.selectedIcon else item.unselectedIcon,
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
                                     contentDescription = item.label
                                 )
                             },
@@ -194,7 +274,12 @@ class MainActivity : ComponentActivity() {
                                     launchSingleTop = true
                                     restoreState = true
                                     popUpTo(
+<<<<<<< HEAD
                                         navController.graph.startDestinationId) {
+=======
+                                        navController.graph.startDestinationId
+                                    ) {
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
                                         saveState = true
                                     }
                                 }
@@ -208,8 +293,15 @@ class MainActivity : ComponentActivity() {
             }
         ) {
             NavigationDrawerHost(coroutineScope, drawerState, navigationViewModel, navController)
+<<<<<<< HEAD
             }
         }
+=======
+        }
+
+    }
+    }
+>>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
 }
 
 
