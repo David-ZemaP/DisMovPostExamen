@@ -17,10 +17,6 @@ sealed class NavigationDrawer(
     val unselectedIcon: ImageVector,
     val route: String) {
 
-<<<<<<< HEAD
-
-=======
->>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
     data object Profile : NavigationDrawer("Profile", Icons.Filled.Home,
         Icons.Outlined.Home, Screen.Profile.route
     )
@@ -33,8 +29,4 @@ sealed class NavigationDrawer(
     data object Movie : NavigationDrawer("Movie",
         Icons.Filled.DateRange, Icons.Outlined.DateRange,
         Screen.PopularMovies.route)
-<<<<<<< HEAD
 }
-=======
-}
->>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d

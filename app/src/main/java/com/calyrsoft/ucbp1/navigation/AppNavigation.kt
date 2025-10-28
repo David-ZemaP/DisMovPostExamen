@@ -23,10 +23,7 @@ import java.net.URLEncoder
 
 @Composable
 fun AppNavigation(navigationViewModel: NavigationViewModel, modifier: Modifier, navController: NavHostController) {
-<<<<<<< HEAD
 
-=======
->>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
 
     // Manejar navegación desde el ViewModel
     LaunchedEffect(Unit) {
@@ -58,11 +55,9 @@ fun AppNavigation(navigationViewModel: NavigationViewModel, modifier: Modifier, 
 
     NavHost(
         navController = navController,
-<<<<<<< HEAD
-        startDestination = Screen.PopularMovies.route,
-=======
+
         startDestination = Screen.Atulado.route,
->>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
+
         modifier = modifier
     ) {
         composable(Screen.Github.route) {
@@ -82,11 +77,7 @@ fun AppNavigation(navigationViewModel: NavigationViewModel, modifier: Modifier, 
             DollarScreen()
         }
 
-<<<<<<< HEAD
 
-        composable(Screen.PopularMovies.route) { PopularMoviesScreen()}
-        }
-=======
         composable(Screen.PopularMovies.route) {
             PopularMoviesScreen( navigateToDetail  = { movie ->
                 val movieJson = Json.encodeToString(movie)
@@ -125,7 +116,7 @@ fun AppNavigation(navigationViewModel: NavigationViewModel, modifier: Modifier, 
             )
         }
     }
->>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
+
 
 
 }

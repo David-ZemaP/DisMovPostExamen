@@ -31,12 +31,11 @@ import com.calyrsoft.ucbp1.features.movie.domain.model.MovieModel
 import org.koin.androidx.compose.koinViewModel
 
 @Composable
-<<<<<<< HEAD
-fun PopularMoviesView(movies: List<MovieModel>, viewModel: PopularMoviesViewModel = koinViewModel()) {
-=======
-fun PopularMoviesView( movies: List<MovieModel>, viewModel: PopularMoviesViewModel = koinViewModel(),
-                       navigateToDetail: (movie: MovieModel) -> Unit) {
->>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
+fun PopularMoviesView(
+    movies: List<MovieModel>,
+    viewModel: PopularMoviesViewModel = koinViewModel(),
+    navigateToDetail: (movie: MovieModel) -> Unit
+) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -80,7 +79,6 @@ fun CardMovie(movie: MovieModel, viewModel: PopularMoviesViewModel, navigateToDe
                     .fillMaxWidth(),
                 maxLines = 2
             )
-<<<<<<< HEAD
 
             StarRating(
                 rating = movie.rating,
@@ -88,16 +86,12 @@ fun CardMovie(movie: MovieModel, viewModel: PopularMoviesViewModel, navigateToDe
                     viewModel.rateMovie(movie.id, it)
                 }
             )
-=======
-            StarRating(rating = movie.rating, onRatingChanged = {
-                viewModel.rateMovie(movie.id, it)
-            })
+
             TextButton(onClick = {
                 navigateToDetail(movie)
             }) {
                 Text("Ver detalle")
             }
->>>>>>> 5dce80fadd890b9914f8de0057194a9e17500f6d
         }
     }
 }
